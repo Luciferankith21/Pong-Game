@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pong Game</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: black;
+            margin: 0;
+        }
+        canvas {
+            border: 1px solid white;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="pong" width="800" height="400"></canvas>
+    <script>
+        const canvas = document.getElementById('pong');
+        const context = canvas.getContext('2d');
+
+        // Create the pong paddle
+        const paddleWidth = 10, paddleHeight = 100;
+        const player = { x: 0, y: canvas.height / 2 - paddleHeight / 2, width: paddleWidth, height: paddleHeight, score: 0 };
+        const ai = { x: canvas.width - paddleWidth, y: canvas.height / 2 - paddleHeight / 2, width: paddleWidth, height: paddleHeight, score: 0 };
+
+        // Create the pong ball
+        const ball = { x: canvas.width / 2, y: canvas.height / 2, radius: 10, speed: 5, velocityX: 5, velocityY: 5 };
+
+        // Draw the paddles and ball
+        function draw() {
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.fillStyle = 'white';
+            context.fillRect(player.x, player.y, player.width, player.height);
+            context.fillRect(ai.x, ai.y, ai.width, ai.height);
+            context.beginPath();
+            context.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2, false);
+            context.fill();
+
+            // Draw the scoreboard
+            context.font = '20px Arial';
+            context.fillText(player.score, canvas.width / 4, canvas.height / 5);
+            context.fillText(ai.score, canvas.width * 3 / 4, canvas.height / 5);
+        }
+
+        // Update the game objects
+        function update() {
+            ball.x += ball.velocityX;
+            ball.y += ball.velocityY;
+
+            // Ball collision with top and bottom walls
+            if (ball.y + ball.radius > canvas.height || ball.y - ball.radius < 0) {
+                ball.velocityY = -ball.velocityY;
+            }
+
+            // Ball collision with paddles
+            if (ball.x < player.x + player.width && ball.y > player.y && ball.y < player.y + player.height) {
+                ball.velocityX = -ball.velocityX;
+            } else if (ball.x > ai.x - ball.radius && ball.y > ai.y && ball.y < ai.y + ai.height) {
+                ball.velocityX = -ball.velocityX;
+            }
+
+            // AI movement
+            ai.y += (ball.y - (ai.y + ai.height / 2)) * 0.1;
+
+            // Score update
+            if (ball.x - ball.radius < 0) {
+                ai.score++; 
+                resetBall();
+            } else if (ball.x + ball.radius > canvas.width) {
+                player.score++;
+                resetBall();
+            }
+        }
+
+        // Reset ball position
+        function resetBall() {
+            ball.x = canvas.width / 2;
+            ball.y = canvas.height / 2;
+            ball.velocityX = 5 * (Math.random() > 0.5 ? 1 : -1);
+            ball.velocityY = 5 * (Math.random() > 0.5 ? 1 : -1);
+        }
+
+        // Handle mouse movement for player paddle
+        canvas.addEventListener('mousemove', (event) => {
+            const rect = canvas.getBoundingClientRect();
+            player.y = event.clientY - rect.top - player.height / 2;
+        });
+
+        // Handle keyboard controls
+        document.addEventListener('keydown', (event) => {
+            switch (event.key) {
+                case 'ArrowUp':
+                    player.y = Math.max(player.y - 10, 0);
+                    break;
+                case 'ArrowDown':
+                    player.y = Math.min(player.y + 10, canvas.height - player.height);
+                    break;
+            }
+        });
+
+        // Game loop
+        function game() {
+            draw();
+            update();
+            requestAnimationFrame(game);
+        }
+
+        game();
+    </script>
+</body>
+</html>
