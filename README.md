@@ -1,8 +1,8 @@
-Classic Pong Game
+# Classic Pong Game
 
 A lightweight, single-file implementation of the classic arcade game Pong, built using HTML5 Canvas, CSS, and vanilla JavaScript. Play against a computer-controlled AI opponent right in your web browser with zero external dependencies.
 
-Features
+# Features
 
 Single-File Architecture: All HTML, CSS, and JavaScript are self-contained in one file for effortless setup and sharing.
 
