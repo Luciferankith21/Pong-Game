@@ -14,7 +14,7 @@ Live Scoreboard: Tracks and displays both the player's and AI's scores directly 
 
 Randomized Ball Reset: Automatically resets the ball to the center with a randomized launch direction after every point scored.
 
-Getting Started
+# Getting Started
 
 Because this game has no external dependencies or build steps, you can run it immediately:
 
@@ -24,7 +24,7 @@ Double-click the file to open it in any modern web browser (Chrome, Firefox, Saf
 
 Start playing!
 
-Controls
+# Controls
 
 You control the left paddle:
 
@@ -32,7 +32,7 @@ Mouse: Move your cursor up and down over the game canvas to position the paddle.
 
 Keyboard: Press the Up Arrow (↑) and Down Arrow (↓) keys to move the paddle up and down.
 
-Customization
+# Customization
 
 You can easily tweak the game's behavior by modifying a few variables inside the <script> tag:
 
@@ -44,7 +44,7 @@ Paddle Size: Modify paddleWidth (default 10) and paddleHeight (default 100).
 
 Canvas Dimensions: Update the width and height attributes on the <canvas id="pong"> element.
 
-Technologies Used
+# Technologies Used
 
 HTML5 (<canvas> element)
 
